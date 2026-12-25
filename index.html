@@ -5,7 +5,7 @@
 <title>제이투자연구소 | 기업·투자·부동산 컨설팅</title>
 <meta name="claude:search" content="주식회사 제이투자연구소의 회사 홈페이지. 투자·금융, 기업·무역, 부동산 컨설팅 업무를 소개하고 문의 양식으로 이메일 상담을 접수한다. 남색과 금색의 도시 야경 일러스트, 한국어와 영어 전환. Company website, corporate landing page, contact form.">
 <meta name="description" content="제이투자연구소는 기업 자문, 투자 연구, 부동산 컨설팅을 제공하는 서울 소재 회사입니다. 홈페이지에서 상담을 문의하실 수 있습니다.">
-<link rel="canonical" href="https://trustjwk.github.io/">
+<link rel="canonical" href="https://trustjwk.github.io/"><link rel="alternate" hreflang="ko" href="https://trustjwk.github.io/"><link rel="alternate" hreflang="en" href="https://trustjwk.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://trustjwk.github.io/">
 <link rel="icon" href="/upload-38d02d2caba53055.png" type="image/png">
 <link rel="apple-touch-icon" href="/upload-38d02d2caba53055.png">
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@ a{color:inherit}
 .top .in{display:flex;align-items:center;gap:8px 26px}
 .top a{text-decoration:none}.logo{font:700 20px/1.2 Hahmlet,Batang,serif;margin-right:auto;padding:10px 0}
 .top nav{display:flex;gap:4px}.top nav a{padding:10px 12px}.top nav a:hover{color:var(--brass)}
-#lang{min-width:48px;min-height:44px;background:none;border:1px solid #ffffff66;border-radius:4px;color:#fff;font-family:inherit;font-weight:500;font-size:15px;line-height:1;cursor:pointer}
+#lang{display:inline-flex;align-items:center;justify-content:center;padding:0 10px;min-width:48px;min-height:44px;background:none;border:1px solid #ffffff66;border-radius:4px;color:#fff;font-family:inherit;font-weight:500;font-size:15px;line-height:1;cursor:pointer}
 @media(max-width:640px){.top nav a:not(.keep){display:none}.top .in{gap:10px}.logo{font-size:18px}}
 .hero{background:linear-gradient(#1a2744 0,#1a2744 42%,#4a4a5c 70%,#b99a5e 96%);color:#fff;padding:clamp(48px,7vw,92px) 0 0;overflow:hidden}
 .hero .in{padding:0 max(5vw,18px);max-width:none}.hero .in>div{max-width:1240px;margin:auto}
@@ -58,7 +58,7 @@ a{color:inherit}
 <a href="#services"><span lang="ko">업무 분야</span><span lang="en">Services</span></a>
 <a class="keep" href="#contact"><span lang="ko">문의</span><span lang="en">Contact</span></a>
 </nav>
-<button id="lang" type="button" aria-label="Switch to English">EN</button>
+<a id="lang" href="/en/" hreflang="en" aria-label="English website">EN</a>
 </div></header>
 
 <main>
@@ -205,9 +205,9 @@ const en=()=>root.dataset.l==='en';
 function setLang(l){root.dataset.l=l;root.lang=l;$('lang').textContent=l==='ko'?'EN':'한국어';$('lang').setAttribute('aria-label',l==='ko'?'Switch to English':'한국어로 보기');
  [...$('sj').options].forEach((o,i)=>o.textContent=i?flat[i-1][en()?1:0]:en()?'General inquiry':'일반 문의');
  try{localStorage.setItem('jir-lang',l)}catch{}}
-let l0='ko';try{l0=localStorage.getItem('jir-lang')==='en'?'en':'ko'}catch{}
+let l0='ko';
 setLang(l0);
-$('lang').onclick=()=>setLang(en()?'ko':'en');
+$('lang').setAttribute('aria-label','English website');
 $('sv').onclick=e=>{const a=e.target.closest('a');if(a){$('sj').value=a.dataset.i;$('sj').dispatchEvent(new Event('input',{bubbles:true}))}};
 $('pv').onclick=()=>{$('privacy').open=true};
 async function copy(b,t){const old=b.innerHTML;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}
